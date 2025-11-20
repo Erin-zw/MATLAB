@@ -1,0 +1,259 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   
+      <!--
+This HTML is auto-generated from an M-file.
+To make changes, update the M-file and republish this document.
+      -->
+      <title>Displaying Flight Trajectory Data</title>
+      <meta name="generator" content="MATLAB 7.7">
+      <meta name="date" content="2008-08-07">
+      <meta name="m-file" content="astfganim">
+      <link rel="stylesheet" type="text/css" href="../../../matlab/demos/private/style.css">
+   </head>
+   <body>
+      <div class="header">
+         <div class="left"><a href="matlab:edit astfganim">Open astfganim.m in the Editor</a></div>
+         <div class="right"><a href="matlab:echodemo astfganim">Run in the Command Window</a></div>
+      </div>
+      <div class="content">
+         <h1>Displaying Flight Trajectory Data</h1>
+         <!--introduction-->
+         <p>Visualize flight trajectories with a FlightGear Animation object.</p>
+         <p><b>Note:</b> When running this demo within the product, you will need to customize the demo with your FlightGear installation and uncomment
+            the GenerateRunScript, system and play commands. You will need to copy the $MATLAB/toolbox/aero/astdemos/HL20 directory into
+            the $FLIGHTGEAR/data/Aircraft/ directory.
+         </p>
+         <!--/introduction-->
+         <h2>Contents</h2>
+         <div>
+            <ul>
+               <li><a href="#1">Load Recorded Flight Trajectory Data</a></li>
+               <li><a href="#2">Create a Time Series Object from Trajectory Data</a></li>
+               <li><a href="#4">Use FlightGearAnimation Object to Play Back Trajectory Data</a></li>
+               <li><a href="#14">Create a Run Script for Launching FlightGear Flight Simulator</a></li>
+               <li><a href="#18">Start FlightGear Flight Simulator</a></li>
+               <li><a href="#22">Play Back the Flight Trajectory</a></li>
+            </ul>
+         </div>
+         <h2>Load Recorded Flight Trajectory Data<a name="1"></a></h2>
+         <p>The flight trajectory data for this example was stored in a comma separated value formatted file.  Using <b>csvread</b>, the data is read from the file starting at row 1 and column 0 skipping the header information.
+         </p><pre class="codeinput">tdata = csvread(<span class="string">'asthl20log.csv'</span>,1,0);
+</pre><h2>Create a Time Series Object from Trajectory Data<a name="2"></a></h2>
+         <p>The time series object, ts, is created from the latitude, longitude, altitude, and Euler angle data along with the time array
+            in tdata using the MATLAB&reg; <b>timeseries</b> command.  Latitude, longitude, and Euler angles are also converted from degrees to radians using the <b>convang</b> function.
+         </p><pre class="codeinput">ts = timeseries([convang(tdata(:,[3 2]),<span class="string">'deg'</span>,<span class="string">'rad'</span>) <span class="keyword">...</span>
+                 tdata(:,4) convang(tdata(:,5:7),<span class="string">'deg'</span>,<span class="string">'rad'</span>)],tdata(:,1));
+</pre><p>Other options for imported data that are easily created from this data are 'Array6DoF',</p>
+         <p>ts = [tdata(:,1) convang(tdata(:,[3 2]),'deg','rad') tdata(:,4) ...                                        convang(tdata(:,5:7),'deg','rad')];</p>
+         <p>and 'Array3DoF'.</p>
+         <p>ts = [tdata(:,1) convang(tdata(:,3),'deg','rad') tdata(:,4) ...                                         convang(tdata(:,6),'deg','rad')];</p>
+         <h2>Use FlightGearAnimation Object to Play Back Trajectory Data<a name="4"></a></h2>
+         <p>Open a FlightGearAnimation object.</p><pre class="codeinput">h = Aero.FlightGearAnimation;
+</pre><p>Set FlightGearAnimation object properties for timeseries.</p><pre class="codeinput">h.TimeseriesSourceType = <span class="string">'Timeseries'</span>;
+h.TimeseriesSource = ts;
+</pre><p>Set FlightGearAnimation object properties regarding FlightGear</p>
+         <p>These properties include the path to the installation directory, the version number, the aircraft geometry model, and network
+            information for FlightGear flight simulator.
+         </p><pre class="codeinput">h.FlightGearBaseDirectory = <span class="string">'C:\Program Files\FlightGear10'</span>;
+h.FlightGearVersion = <span class="string">'1.0'</span>;
+h.GeometryModelName = <span class="string">'HL20'</span>;
+h.DestinationIpAddress = <span class="string">'127.0.0.1'</span>;
+h.DestinationPort = <span class="string">'5502'</span>;
+</pre><p>Set the desired initial conditions (location and orientation) for FlightGear flight simulator.</p><pre class="codeinput">h.AirportId = <span class="string">'KSFO'</span>;
+h.RunwayId = <span class="string">'10L'</span>;
+h.InitialAltitude = 7224;
+h.InitialHeading = 113;
+h.OffsetDistance = 4.72;
+h.OffsetAzimuth = 0;
+</pre><p>Set the seconds of animation data per second of wall-clock time.</p><pre class="codeinput">h.TimeScaling = 5;
+</pre><p>Use get(h) to check the FlightGearAnimation object properties and their values.</p><pre class="codeinput">get(h)
+</pre><pre class="codeoutput">           TimeseriesSource: [196x1 timeseries]
+       TimeseriesSourceType: 'Timeseries'
+          TimeseriesReadFcn: @TimeseriesRead
+                TimeScaling: 5
+            FramesPerSecond: 12
+          FlightGearVersion: '1.0'
+             OutputFileName: 'runfg.bat'
+    FlightGearBaseDirectory: 'C:\Program Files\FlightGear10'
+          GeometryModelName: 'HL20'
+       DestinationIpAddress: '127.0.0.1'
+            DestinationPort: '5502'
+                  AirportId: 'KSFO'
+                   RunwayId: '10L'
+            InitialAltitude: 7224
+             InitialHeading: 113
+             OffsetDistance: 4.7200
+              OffsetAzimuth: 0
+                     TStart: NaN
+                     TFinal: NaN
+
+</pre><h2>Create a Run Script for Launching FlightGear Flight Simulator<a name="14"></a></h2>
+         <p>To start FlightGear with the desired initial conditions (location, date, time, weather, and operating modes), it is best to
+            create a run script by using the <b>GenerateRunScript</b> command.  By default, <b>GenerateRunScript</b> saves the run script as a text file named 'runfg.bat'.
+         </p>
+         <p>GenerateRunScript(h)</p>
+         <p>This file does not need to be generated each time the data is viewed, but only when the desired initial conditions or FlightGear
+            information changes.
+         </p>
+         <h2>Start FlightGear Flight Simulator<a name="18"></a></h2>
+         <p>To start FlightGear from the MATLAB command prompt, the <b>system</b> command can be used to execute the run script created by <b>GenerateRunScript</b>.
+         </p>
+         <p>system('runfg.bat &amp;');</p>
+         <p><b>Tip:</b> With the FlightGear window in focus, press the V key to alternate between the different aircraft views: cockpit view, helicopter
+            view, and chase view.
+         </p>
+         <h2>Play Back the Flight Trajectory<a name="22"></a></h2>
+         <p>Once FlightGear is up and running, the FlightGearAnimation object can start to communicate with FlightGear.  To animate FlightGear
+            with the flight trajectory data use the <b>play</b> command.
+         </p>
+         <p>play(h)</p>
+         <p><img vspace="5" hspace="5" src="../figures/astfganim01.png" alt=""> </p>
+         <p class="footer">Copyright 1990-2008 The MathWorks, Inc.<br>
+            Published with MATLAB&reg; 7.7
+         </p>
+         <p class="footer" id="trademarks">MATLAB and Simulink are registered trademarks of The MathWorks, Inc.  Please see <a href="http://www.mathworks.com/trademarks">www.mathworks.com/trademarks</a> for a list of other trademarks owned by The MathWorks, Inc.  Other product or brand names are trademarks or registered trademarks
+            of their respective owners.
+         </p>
+      </div>
+      <!--
+##### SOURCE BEGIN #####
+%% Displaying Flight Trajectory Data
+% Visualize flight trajectories with a FlightGear Animation object.
+%
+% *Note:* When running this demo within the product, you will need to
+% customize the demo with your FlightGear installation and uncomment the
+% GenerateRunScript, system and play commands. You will need to copy the
+% $MATLAB/toolbox/aero/astdemos/HL20 directory into the
+% $FLIGHTGEAR/data/Aircraft/ directory.  
+%
+% Copyright 1990-2008 The MathWorks, Inc.
+% $Revision: 1.1.6.5 $ $Date: 2008/02/20 00:59:57 $
+%
+
+%% Load Recorded Flight Trajectory Data
+%
+% The flight trajectory data for this example was stored in a comma
+% separated value formatted file.  Using *csvread*, the data is read from 
+% the file starting at row 1 and column 0 skipping the header information.
+
+tdata = csvread('asthl20log.csv',1,0);
+
+%% Create a Time Series Object from Trajectory Data
+%
+% The time series object, ts, is created from the latitude, longitude,
+% altitude, and Euler angle data along with the time array in tdata using
+% the MATLAB(R) *timeseries* command.  Latitude, longitude, and Euler angles are
+% also converted from degrees to radians using the *convang* function. 
+
+ts = timeseries([convang(tdata(:,[3 2]),'deg','rad') ...
+                 tdata(:,4) convang(tdata(:,5:7),'deg','rad')],tdata(:,1));
+
+%%
+% Other options for imported data that are easily created from this data
+% are 'Array6DoF', 
+%
+% ts = [tdata(:,1) convang(tdata(:,[3 2]),'deg','rad') tdata(:,4) ...
+%                                        convang(tdata(:,5:7),'deg','rad')];
+%
+% and 'Array3DoF'.
+%
+% ts = [tdata(:,1) convang(tdata(:,3),'deg','rad') tdata(:,4) ...
+%                                         convang(tdata(:,6),'deg','rad')];
+
+%% Use FlightGearAnimation Object to Play Back Trajectory Data
+
+%%
+% Open a FlightGearAnimation object.
+%%
+h = Aero.FlightGearAnimation;
+
+%%
+% Set FlightGearAnimation object properties for timeseries.
+%%
+
+h.TimeseriesSourceType = 'Timeseries';
+h.TimeseriesSource = ts;
+
+%%
+% Set FlightGearAnimation object properties regarding FlightGear
+%%
+% These properties include the path to the installation directory, the
+% version number, the aircraft geometry model, and network information for
+% FlightGear flight simulator. 
+
+h.FlightGearBaseDirectory = 'C:\Program Files\FlightGear10';
+h.FlightGearVersion = '1.0';
+h.GeometryModelName = 'HL20';
+h.DestinationIpAddress = '127.0.0.1';
+h.DestinationPort = '5502';
+
+%%
+% Set the desired initial conditions (location and orientation) for
+% FlightGear flight simulator.  
+
+h.AirportId = 'KSFO';
+h.RunwayId = '10L';
+h.InitialAltitude = 7224;
+h.InitialHeading = 113;
+h.OffsetDistance = 4.72;
+h.OffsetAzimuth = 0;
+
+%%
+% Set the seconds of animation data per second of wall-clock time.
+h.TimeScaling = 5;
+
+%%
+% Use get(h) to check the FlightGearAnimation object properties and their
+% values.
+
+get(h)
+
+%% Create a Run Script for Launching FlightGear Flight Simulator
+%%
+% To start FlightGear with the desired initial conditions (location, date,
+% time, weather, and operating modes), it is best to create a run script by
+% using the *GenerateRunScript* command.  By default, *GenerateRunScript*
+% saves the run script as a text file named 'runfg.bat'.
+
+%%
+% GenerateRunScript(h)
+
+%%
+% This file does not need to be generated each time the data is viewed, but
+% only when the desired initial conditions or FlightGear information
+% changes.
+
+%% Start FlightGear Flight Simulator
+%% 
+% To start FlightGear from the MATLAB command prompt, the *system* command
+% can be used to execute the run script created by *GenerateRunScript*.
+
+%%
+% system('runfg.bat &');
+
+%%
+% *Tip:* With the FlightGear window in focus, press the V key to alternate
+% between the different aircraft views: cockpit view, helicopter view, and
+% chase view. 
+
+%% Play Back the Flight Trajectory
+%%
+% Once FlightGear is up and running, the FlightGearAnimation object can
+% start to communicate with FlightGear.  To animate FlightGear with the
+% flight trajectory data use the *play* command.
+%%
+% play(h)
+
+%%
+% <<../figures/astfganim01.png>>
+
+displayEndOfDemoMessage(mfilename)
+##### SOURCE END #####
+-->
+   </body>
+</html>

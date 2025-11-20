@@ -1,0 +1,8 @@
+LIBRARY Hessian2D
+EXPORTS
+Hessian2DInitialize
+Hessian2DInitializeWithHandlers
+Hessian2DTerminate
+Hessian2DPrintStackTrace
+mlxHessian2D
+

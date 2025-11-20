@@ -1,0 +1,427 @@
+
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+   
+      <!--
+This HTML is auto-generated from an M-file.
+To make changes, update the M-file and republish this document.
+      -->
+      <title>Visualize Aircraft Takeoff via the Virtual Reality Toolbox&#8482;</title>
+      <meta name="generator" content="MATLAB 7.7">
+      <meta name="date" content="2008-08-07">
+      <meta name="m-file" content="astvranim">
+      <link rel="stylesheet" type="text/css" href="../../../matlab/demos/private/style.css">
+   </head>
+   <body>
+      <div class="header">
+         <div class="left"><a href="matlab:edit astvranim">Open astvranim.m in the Editor</a></div>
+         <div class="right"><a href="matlab:echodemo astvranim">Run in the Command Window</a></div>
+      </div>
+      <div class="content">
+         <h1>Visualize Aircraft Takeoff via the Virtual Reality Toolbox&#8482;</h1>
+         <!--introduction-->
+         <p>Visualize aircraft takeoff and chase helicopter with the virtual reality animation object. This demo illustrates how you can
+            use the Aero.VirtualRealityAnimation object to set up a virtual reality animation based on the asttkoff.wrl file. The scene
+            simulates an aircraft takeoff. The demo adds a chase vehicle to the simulation and a chase viewpoint associated with the new
+            vehicle.
+         </p>
+         <!--/introduction-->
+         <h2>Contents</h2>
+         <div>
+            <ul>
+               <li><a href="#1">Create the Animation Object</a></li>
+               <li><a href="#2">Set the Animation Object Properties</a></li>
+               <li><a href="#5">Change Directory</a></li>
+               <li><a href="#6">Initialize the Virtual Reality Animation Object</a></li>
+               <li><a href="#7">Initial Scene</a></li>
+               <li><a href="#8">Set Additional Node Information</a></li>
+               <li><a href="#9">Set Coordinate Transform Function</a></li>
+               <li><a href="#10">Add a Chase Helicopter</a></li>
+               <li><a href="#15">Scene With Chase Helicopter Added</a></li>
+               <li><a href="#17">Play Animation</a></li>
+               <li><a href="#18">Create New Viewpoint</a></li>
+               <li><a href="#19">Play Animation From Helicopter</a></li>
+               <li><a href="#20">Scene From Helicopter Viewpoint</a></li>
+               <li><a href="#22">Add ROUTE</a></li>
+               <li><a href="#23">Add Another Body</a></li>
+               <li><a href="#25">Scene Viewing Whole Trajectory with All Bodies</a></li>
+               <li><a href="#26">Remove Body</a></li>
+               <li><a href="#27">Scene Viewing Whole Trajectory Third Body Removed</a></li>
+               <li><a href="#28">Revert To Original World</a></li>
+               <li><a href="#29">Close and Delete World</a></li>
+            </ul>
+         </div>
+         <h2>Create the Animation Object<a name="1"></a></h2>
+         <p>This code creates an instance of the <tt>Aero.VirtualRealityAnimation</tt> object. See <tt><a href="matlab:web([docroot,'/toolbox/aerotbx/ug/virtualrealityanimationaero.virtualrealityanimation.html'])">Aero.VirtualRealityAnimation</a></tt> for more information.
+         </p><pre class="codeinput">h = Aero.VirtualRealityAnimation;
+</pre><h2>Set the Animation Object Properties<a name="2"></a></h2>
+         <p>This code sets the number of frames per second and the seconds of animation data per second time scaling. <tt>'FramesPerSecond'</tt> controls the rate at which frames are displayed in the figure window. <tt>'TimeScaling'</tt> is the seconds of animation data per second time scaling.
+         </p>
+         <p>The <tt>'TimeScaling'</tt> and <tt>'FramesPerSecond'</tt> properties determine the time step of the simulation. The settings in this demo result in a time step of approximately 0.5s.
+            The equation is:
+         </p>
+         <p>(1/FramesPerSecond)*TimeScaling + extra terms to handle for sub-second precision.</p><pre class="codeinput">h.FramesPerSecond = 10;
+h.TimeScaling = 5;
+</pre><p>This code sets the .wrl file to be used in the virtual reality animation.</p><pre class="codeinput">h.VRWorldFilename = [matlabroot,<span class="string">'/toolbox/aero/astdemos/asttkoff.wrl'</span>];
+</pre><h2>Change Directory<a name="5"></a></h2>
+         <p>The VirtualRealityAnimation object methods use temporary .wrl files to keep track of changes to the world. This requires the
+            directory containing the original .wrl file to be writable. This code runs the demo from a temporary directory to ensure there
+            are no issues with directory permissions. Note if you are running a demo copy of the Virtual Reality Toolbox&#8482; you will receive
+            an error.
+         </p><pre class="codeinput"><span class="comment">% Copy file to temporary directory</span>
+copyfile(h.VRWorldFilename,[tempdir,<span class="string">'asttkoff.wrl'</span>],<span class="string">'f'</span>);
+<span class="comment">% Set world filename to the copied .wrl file.</span>
+h.VRWorldFilename = [tempdir,<span class="string">'asttkoff.wrl'</span>];
+</pre><h2>Initialize the Virtual Reality Animation Object<a name="6"></a></h2>
+         <p>The <tt><a href="matlab:web([docroot,'/toolbox/aerotbx/ug/initializeaero.virtualrealityanimation.html'])">initialize</a></tt> method loads the animation world described in the <tt>'VRWorldFilename'</tt> field of the animation object. When parsing the world, node objects are created for existing nodes with DEF names. The <tt>initialize</tt> method also opens the Virtual Reality Toolbox Viewer.
+         </p><pre class="codeinput">h.initialize();
+</pre><h2>Initial Scene<a name="7"></a></h2>
+         <p>To view the initial scene:</p><pre class="codeinput">h1 = takeVRCapture(h.VRFigure);
+</pre><img vspace="5" hspace="5" src="astvranim_01.png" alt=""> <h2>Set Additional Node Information<a name="8"></a></h2>
+         <p>This code sets simulation timeseries data. <tt>takeoffData.mat</tt> contains logged simulated data. <tt>takeoffData</tt> is set up as a <tt>'StructureWithTime'</tt>, which is one of the default data formats.
+         </p><pre class="codeinput">load <span class="string">takeoffData</span>
+h.Nodes{7}.TimeseriesSource = takeoffData;
+h.Nodes{7}.TimeseriesSourceType = <span class="string">'StructureWithTime'</span>;
+</pre><h2>Set Coordinate Transform Function<a name="9"></a></h2>
+         <p>The virtual reality animation object expects positions and rotations in aerospace body coordinates. If the input data is different,
+            you must create a coordinate transformation function in order to correctly line up the position and rotation data with the
+            surrounding objects in the virtual world. This code sets the coordinate transformation function for the virtual reality animation.
+         </p>
+         <p>In this particular case, if the input translation coordinates are [x1,y1,z1], they must be adjusted as follows: [X,Y,Z] =
+            -[y1,x1,z1]. The custom transform function can be seen here: <tt><a href="matlab:edit([matlabroot,'/toolbox/aero/astdemos/vranimCustomTransform.m'])">matlabroot/toolbox/aero/astdemos/vranimCustomTransform.m</a></tt></p><pre class="codeinput">h.Nodes{7}.CoordTransformFcn = @vranimCustomTransform;
+</pre><h2>Add a Chase Helicopter<a name="10"></a></h2>
+         <p>This code shows how to add a chase helicopter to the animation object.</p>
+         <p>You can view all the nodes currently in the virtual reality animation object by using the <tt><a href="matlab:web([docroot,'/toolbox/aerotbx/ug/nodeinfoaero.virtualrealityanimation.html'])">nodeInfo</a></tt> method. When called with no output argument, this method prints the node information to the command window. With an output
+            argument, the method sets node information to that argument.
+         </p><pre class="codeinput">h.nodeInfo;
+</pre><pre class="codeoutput">
+Node Information
+1	_v1
+2	Lighthouse
+3	_v3
+4	Terminal
+5	Block
+6	_V2
+7	Plane
+8	Camera1
+</pre><p>Use the <tt><a href="matlab:web([docroot,'/toolbox/aerotbx/ug/addnodeaero.virtualrealityanimation.html'])">addNode</a></tt> method to add another node to the object. By default, each time you add or remove a node or route, or when you call the <tt><a href="matlab:web([docroot,'/toolbox/aerotbx/ug/saveasaero.virtualrealityanimation.html'])">saveas</a></tt> method, Aerospace Toolbox displays a message about the current .wrl file location. To disable this message, set the <tt>'ShowSaveWarning'</tt> property in the VirtualRealityAnimation object.
+         </p><pre class="codeinput">h.ShowSaveWarning = false;
+h.addNode(<span class="string">'Lynx'</span>,[matlabroot,<span class="string">'/toolbox/aero/astdemos/chaseHelicopter.wrl'</span>]);
+</pre><p>This code moves the camera angle of the virtual reality figure to view the aircraft and newly added helicopter. Another call
+            to <tt>nodeInfo</tt> shows the newly added Node objects.
+         </p><pre class="codeinput">set(h.VRFigure,<span class="string">'CameraDirection'</span>,[0.45 0 -1]);
+h.nodeInfo
+</pre><pre class="codeoutput">
+Node Information
+1	Lynx_Inline
+2	Lynx
+3	_v1
+4	Lighthouse
+5	_v3
+6	Terminal
+7	Block
+8	_V2
+9	Plane
+10	Camera1
+</pre><p>Adjust newly added helicopter to sit on runway.</p><pre class="codeinput">setfield(h.Node{2}.VRNode,<span class="string">'translation'</span>,[0 1.5 0]); <span class="comment">%#ok&lt;SFLD,STFLD&gt;</span>
+</pre><h2>Scene With Chase Helicopter Added<a name="15"></a></h2>
+         <p>To view the scene with the chase helicopter:</p><pre class="codeinput">h2 = takeVRCapture(h.VRFigure);
+</pre><img vspace="5" hspace="5" src="astvranim_02.png" alt=""> <p>This code sets data properties for the chase helicopter. The <tt>'TimeseriesSourceType'</tt> is the default <tt>'Array6DoF'</tt>, so no additional property changes are needed. The same coordinate transform function (<tt>vranimCustomTransform</tt>) is used for this node as the preceding node. The previous call to <tt>nodeInfo</tt> returned the node index (2).
+         </p><pre class="codeinput">load <span class="string">chaseData</span>
+h.Nodes{2}.TimeseriesSource = chaseData;
+h.Nodes{2}.CoordTransformFcn = @vranimCustomTransform;
+</pre><h2>Play Animation<a name="17"></a></h2>
+         <p>The <tt><a href="matlab:web([docroot,'/toolbox/aerotbx/ug/playaero.virtualrealityanimation.html'])">play</a></tt> method runs the simulation for the specified timeseries data.
+         </p><pre class="codeinput">h.play();
+</pre><h2>Create New Viewpoint<a name="18"></a></h2>
+         <p>This code uses the <tt><a href="matlab:web([docroot,'/toolbox/aerotbx/ug/addviewpointaero.virtualrealityanimation.html'])">addViewpoint</a></tt> method to create a new viewpoint named 'chaseView'. The new viewpoint will appear in the viewpoint pulldown menu in the virtual
+            reality window as "View From Helicopter". Another call to <tt>nodeInfo</tt> shows the newly added node objects. The node is created as a child of the chase helicopter.
+         </p><pre class="codeinput">h.addViewpoint(h.Nodes{2}.VRNode,<span class="string">'children'</span>,<span class="string">'chaseView'</span>,<span class="string">'View From Helicopter'</span>);
+</pre><h2>Play Animation From Helicopter<a name="19"></a></h2>
+         <p>This code sets the orientation of the viewpoint via the vrnode object associated with the node object for the viewpoint. In
+            this case, it will change the viewpoint to look out the right side of the helicopter at the plane.
+         </p><pre class="codeinput">setfield(h.Nodes{1}.VRNode,<span class="string">'orientation'</span>,[0 1 0 convang(160,<span class="string">'deg'</span>,<span class="string">'rad'</span>)]); <span class="comment">%#ok&lt;SFLD,STFLD&gt;</span>
+set(h.VRFigure,<span class="string">'Viewpoint'</span>,<span class="string">'View From Helicopter'</span>);
+</pre><h2>Scene From Helicopter Viewpoint<a name="20"></a></h2>
+         <p>To view the scene from the helicopter viewpoint:</p><pre class="codeinput">h3 = takeVRCapture(h.VRFigure);
+</pre><img vspace="5" hspace="5" src="astvranim_03.png" alt=""> <p>This code plays the animation.</p><pre class="codeinput">h.play();
+</pre><h2>Add ROUTE<a name="22"></a></h2>
+         <p>This code calls the <tt><a href="matlab:web([docroot,'/toolbox/aerotbx/ug/addrouteaero.virtualrealityanimation.html'])">addRoute</a></tt> method to add a ROUTE command to connect the plane position to the Camera1 node. This will allow for the "Ride on the Plane"
+            viewpoint to function as intended.
+         </p><pre class="codeinput">h.addRoute(<span class="string">'Plane'</span>,<span class="string">'translation'</span>,<span class="string">'Camera1'</span>,<span class="string">'translation'</span>);
+</pre><h2>Add Another Body<a name="23"></a></h2>
+         <p>This code adds another helicopter to the scene. It also changes to another viewpoint to view all three bodies in the scene
+            at once.
+         </p><pre class="codeinput">h.addNode(<span class="string">'Lynx1'</span>,[matlabroot,<span class="string">'/toolbox/aero/astdemos/chaseHelicopter.wrl'</span>]);
+set(h.VRFigure,<span class="string">'Viewpoint'</span>,<span class="string">'See Whole Trajectory'</span>);
+h.nodeInfo
+</pre><pre class="codeoutput">
+Node Information
+1	Lynx1_Inline
+2	Lynx1
+3	chaseView
+4	Lynx_Inline
+5	Lynx
+6	_v1
+7	Lighthouse
+8	_v3
+9	Terminal
+10	Block
+11	_V2
+12	Plane
+13	Camera1
+</pre><p>Adjust newly added helicopter to sit above runway.</p><pre class="codeinput">setfield(h.Node{2}.VRNode,<span class="string">'translation'</span>,[0 1.3 0]); <span class="comment">%#ok&lt;SFLD,STFLD&gt;</span>
+</pre><h2>Scene Viewing Whole Trajectory with All Bodies<a name="25"></a></h2>
+         <p>To view the whole trajectory with all bodies:</p><pre class="codeinput">h4 = takeVRCapture(h.VRFigure);
+</pre><img vspace="5" hspace="5" src="astvranim_04.png" alt=""> <h2>Remove Body<a name="26"></a></h2>
+         <p>This code uses the <tt><a href="matlab:web([docroot,'/toolbox/aerotbx/ug/removenodeaero.virtualrealityanimation.html'])">removeNode</a></tt> method to remove the second helicopter. <tt>removeNode</tt> takes either the node name or node index (as obtained from <tt>nodeInfo</tt>). The associated inline node is removed as well.
+         </p><pre class="codeinput">h.removeNode(<span class="string">'Lynx1'</span>);
+set(h.VRFigure,<span class="string">'Viewpoint'</span>,<span class="string">'See Whole Trajectory'</span>);
+h.nodeInfo
+</pre><pre class="codeoutput">
+Node Information
+1	chaseView
+2	Lynx_Inline
+3	Lynx
+4	_v1
+5	Lighthouse
+6	_v3
+7	Terminal
+8	Block
+9	_V2
+10	Plane
+11	Camera1
+</pre><h2>Scene Viewing Whole Trajectory Third Body Removed<a name="27"></a></h2>
+         <p>To view the whole trajectory with the third body removed:</p><pre class="codeinput">h5 = takeVRCapture(h.VRFigure);
+</pre><img vspace="5" hspace="5" src="astvranim_05.png" alt=""> <h2>Revert To Original World<a name="28"></a></h2>
+         <p>The original filename is stored in the <tt>'VRWorldOldFilename'</tt> property of the animation object. To bring up the original world, set <tt>'VRWorldFilename'</tt> to the original name and reinitializing it.
+         </p><pre class="codeinput">h.VRWorldFilename = h.VRWorldOldFilename{1};
+h.initialize();
+</pre><h2>Close and Delete World<a name="29"></a></h2>
+         <p>To close and <tt><a href="matlab:web([docroot,'/toolbox/aerotbx/ug/deleteaero.virtualrealityanimation.html'])">delete</a></tt></p><pre class="codeinput">h.delete();
+</pre><pre class="codeinput">close(h1, h2, h3, h4, h5);
+</pre><p class="footer">Copyright 2007 The MathWorks, Inc.<br>
+            Published with MATLAB&reg; 7.7
+         </p>
+         <p class="footer" id="trademarks">MATLAB and Simulink are registered trademarks of The MathWorks, Inc.  Please see <a href="http://www.mathworks.com/trademarks">www.mathworks.com/trademarks</a> for a list of other trademarks owned by The MathWorks, Inc.  Other product or brand names are trademarks or registered trademarks
+            of their respective owners.
+         </p>
+      </div>
+      <!--
+##### SOURCE BEGIN #####
+%% Visualize Aircraft Takeoff via the Virtual Reality Toolbox(TM)
+% Visualize aircraft takeoff and chase helicopter with the virtual reality
+% animation object. This demo illustrates how you can use the
+% Aero.VirtualRealityAnimation object to set up a virtual reality animation
+% based on the asttkoff.wrl file. The scene simulates an aircraft takeoff.
+% The demo adds a chase vehicle to the simulation and a chase viewpoint
+% associated with the new vehicle.
+%
+% Copyright 2007 The MathWorks, Inc.
+
+%% Create the Animation Object
+% This code creates an instance of the |Aero.VirtualRealityAnimation|
+% object. See
+% |<matlab:web([docroot,'/toolbox/aerotbx/ug/virtualrealityanimationaero.virtualrealityanimation.html']) Aero.VirtualRealityAnimation>|
+% for more information.
+h = Aero.VirtualRealityAnimation;
+
+%% Set the Animation Object Properties
+
+%%
+% This code sets the number of frames per second and the seconds of
+% animation data per second time scaling. |'FramesPerSecond'| controls the
+% rate at which frames are displayed in the figure window. |'TimeScaling'|
+% is the seconds of animation data per second time scaling.
+%
+% The |'TimeScaling'| and |'FramesPerSecond'| properties determine the time
+% step of the simulation. The settings in this demo result in a time step
+% of approximately 0.5s. The equation is:
+%
+% (1/FramesPerSecond)*TimeScaling + extra terms to handle for sub-second precision.
+h.FramesPerSecond = 10;
+h.TimeScaling = 5;
+
+%%
+% This code sets the .wrl file to be used in the virtual reality animation.
+h.VRWorldFilename = [matlabroot,'/toolbox/aero/astdemos/asttkoff.wrl'];
+
+%% Change Directory
+% The VirtualRealityAnimation object methods use temporary .wrl files to
+% keep track of changes to the world. This requires the directory
+% containing the original .wrl file to be writable. This code runs the demo
+% from a temporary directory to ensure there are no issues with directory
+% permissions. Note if you are running a demo copy of the 
+% Virtual Reality Toolbox(TM) you will receive an error.
+
+% Copy file to temporary directory
+copyfile(h.VRWorldFilename,[tempdir,'asttkoff.wrl'],'f');
+% Set world filename to the copied .wrl file.
+h.VRWorldFilename = [tempdir,'asttkoff.wrl'];
+
+%% Initialize the Virtual Reality Animation Object
+% The |<matlab:web([docroot,'/toolbox/aerotbx/ug/initializeaero.virtualrealityanimation.html']) initialize>| 
+% method loads the animation world described in the |'VRWorldFilename'|
+% field of the animation object. When parsing the world, node objects are
+% created for existing nodes with DEF names. The |initialize| method also
+% opens the Virtual Reality Toolbox Viewer.
+h.initialize();
+
+%% Initial Scene
+% To view the initial scene:
+h1 = takeVRCapture(h.VRFigure);
+
+%% Set Additional Node Information
+% This code sets simulation timeseries data. |takeoffData.mat| contains
+% logged simulated data. |takeoffData| is set up as a
+% |'StructureWithTime'|, which is one of the default data formats.
+load takeoffData
+h.Nodes{7}.TimeseriesSource = takeoffData;
+h.Nodes{7}.TimeseriesSourceType = 'StructureWithTime';
+
+%% Set Coordinate Transform Function
+% The virtual reality animation object expects positions and rotations in
+% aerospace body coordinates. If the input data is different, you must
+% create a coordinate transformation function in order to correctly line up
+% the position and rotation data with the surrounding objects in the
+% virtual world. This code sets the coordinate transformation function for
+% the virtual reality animation. 
+%
+% In this particular case, if the input translation coordinates are
+% [x1,y1,z1], they must be adjusted as follows: [X,Y,Z] = -[y1,x1,z1]. The
+% custom transform function can be seen here:
+% |<matlab:edit([matlabroot,'/toolbox/aero/astdemos/vranimCustomTransform.m']) matlabroot/toolbox/aero/astdemos/vranimCustomTransform.m>|
+h.Nodes{7}.CoordTransformFcn = @vranimCustomTransform;
+
+%% Add a Chase Helicopter
+% This code shows how to add a chase helicopter to the animation object.
+%%
+% You can view all the nodes currently in the virtual reality animation
+% object by using the
+% |<matlab:web([docroot,'/toolbox/aerotbx/ug/nodeinfoaero.virtualrealityanimation.html']) nodeInfo>|
+% method. When called with no output argument, this method prints the node
+% information to the command window. With an output argument, the method sets node
+% information to that argument.
+h.nodeInfo;
+
+%%
+% Use the |<matlab:web([docroot,'/toolbox/aerotbx/ug/addnodeaero.virtualrealityanimation.html']) addNode>|
+% method to add another node to the object. By default, each time you add or remove a node or route, or when you call the
+% |<matlab:web([docroot,'/toolbox/aerotbx/ug/saveasaero.virtualrealityanimation.html']) saveas>|
+% method, Aerospace Toolbox displays a message about the current .wrl file
+% location. To disable this message, set the |'ShowSaveWarning'| property
+% in the VirtualRealityAnimation object.
+h.ShowSaveWarning = false;
+h.addNode('Lynx',[matlabroot,'/toolbox/aero/astdemos/chaseHelicopter.wrl']);
+
+%%
+% This code moves the camera angle of the virtual reality figure to view
+% the aircraft and newly added helicopter. Another call to |nodeInfo| shows
+% the newly added Node objects.
+set(h.VRFigure,'CameraDirection',[0.45 0 -1]);
+h.nodeInfo
+%%
+% Adjust newly added helicopter to sit on runway.
+setfield(h.Node{2}.VRNode,'translation',[0 1.5 0]); %#ok<SFLD,STFLD>
+
+%% Scene With Chase Helicopter Added
+% To view the scene with the chase helicopter:
+h2 = takeVRCapture(h.VRFigure);
+
+%%
+% This code sets data properties for the chase helicopter. The
+% |'TimeseriesSourceType'| is the default |'Array6DoF'|, so no additional
+% property changes are needed. The same coordinate transform function
+% (|vranimCustomTransform|) is used for this node as the preceding node.
+% The previous call to |nodeInfo| returned the node index (2).
+load chaseData
+h.Nodes{2}.TimeseriesSource = chaseData;
+h.Nodes{2}.CoordTransformFcn = @vranimCustomTransform;
+
+%% Play Animation
+% The |<matlab:web([docroot,'/toolbox/aerotbx/ug/playaero.virtualrealityanimation.html']) play>|
+% method runs the simulation for the specified timeseries data.
+h.play();
+
+%% Create New Viewpoint
+% This code uses the |<matlab:web([docroot,'/toolbox/aerotbx/ug/addviewpointaero.virtualrealityanimation.html']) addViewpoint>|
+% method to create a new viewpoint named 'chaseView'. The new viewpoint
+% will appear in the viewpoint pulldown menu in the virtual reality window
+% as "View From Helicopter". Another call to |nodeInfo| shows the newly
+% added node objects. The node is created as a child of the chase
+% helicopter.
+h.addViewpoint(h.Nodes{2}.VRNode,'children','chaseView','View From Helicopter');
+
+%% Play Animation From Helicopter
+% This code sets the orientation of the viewpoint via the vrnode object
+% associated with the node object for the viewpoint. In this case, it will
+% change the viewpoint to look out the right side of the helicopter at
+% the plane.
+setfield(h.Nodes{1}.VRNode,'orientation',[0 1 0 convang(160,'deg','rad')]); %#ok<SFLD,STFLD>
+set(h.VRFigure,'Viewpoint','View From Helicopter');
+
+%% Scene From Helicopter Viewpoint
+% To view the scene from the helicopter viewpoint:
+h3 = takeVRCapture(h.VRFigure);
+
+%%
+% This code plays the animation.
+h.play();
+
+%% Add ROUTE
+% This code calls the |<matlab:web([docroot,'/toolbox/aerotbx/ug/addrouteaero.virtualrealityanimation.html']) addRoute>|
+% method to add a ROUTE command to connect the plane position to the
+% Camera1 node. This will allow for the "Ride on the Plane" viewpoint to function
+% as intended.
+h.addRoute('Plane','translation','Camera1','translation');
+
+%% Add Another Body
+% This code adds another helicopter to the scene. It also changes to
+% another viewpoint to view all three bodies in the scene at once.
+h.addNode('Lynx1',[matlabroot,'/toolbox/aero/astdemos/chaseHelicopter.wrl']);
+set(h.VRFigure,'Viewpoint','See Whole Trajectory');
+h.nodeInfo
+%%
+% Adjust newly added helicopter to sit above runway.
+setfield(h.Node{2}.VRNode,'translation',[0 1.3 0]); %#ok<SFLD,STFLD>
+
+%% Scene Viewing Whole Trajectory with All Bodies
+% To view the whole trajectory with all bodies:
+h4 = takeVRCapture(h.VRFigure);
+
+%% Remove Body
+% This code uses the |<matlab:web([docroot,'/toolbox/aerotbx/ug/removenodeaero.virtualrealityanimation.html']) removeNode>|
+% method to remove the second helicopter. |removeNode| takes either the
+% node name or node index (as obtained from |nodeInfo|). The associated
+% inline node is removed as well.
+h.removeNode('Lynx1');
+set(h.VRFigure,'Viewpoint','See Whole Trajectory');
+h.nodeInfo
+
+%% Scene Viewing Whole Trajectory Third Body Removed
+% To view the whole trajectory with the third body removed:
+h5 = takeVRCapture(h.VRFigure);
+
+%% Revert To Original World
+% The original filename is stored in the |'VRWorldOldFilename'| property of
+% the animation object. To bring up the original world, set |'VRWorldFilename'| to the original name
+% and reinitializing it.
+h.VRWorldFilename = h.VRWorldOldFilename{1};
+h.initialize();
+
+%% Close and Delete World
+% To close and |<matlab:web([docroot,'/toolbox/aerotbx/ug/deleteaero.virtualrealityanimation.html']) delete>|
+h.delete();
+
+%%
+%
+close(h1, h2, h3, h4, h5);
+
+displayEndOfDemoMessage(mfilename)
+##### SOURCE END #####
+-->
+   </body>
+</html>

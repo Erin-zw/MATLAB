@@ -1,0 +1,128 @@
+[
+  {
+    "directory": "C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\\codegen\\mex\\Hessian2D",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\" /I \"C:\\Program Files\\MATLAB\\R2024a\\extern\\include\" /I \".\\interface\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=Hessian2D_mex   Hessian2D_data.c /Fobuild\\win64\\Hessian2D_data.obj",
+    "file": "Hessian2D_data.c",
+    "output": "build/win64/Hessian2D_data.obj"
+  },
+  {
+    "directory": "C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\\codegen\\mex\\Hessian2D",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\" /I \"C:\\Program Files\\MATLAB\\R2024a\\extern\\include\" /I \".\\interface\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=Hessian2D_mex   rt_nonfinite.c /Fobuild\\win64\\rt_nonfinite.obj",
+    "file": "rt_nonfinite.c",
+    "output": "build/win64/rt_nonfinite.obj"
+  },
+  {
+    "directory": "C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\\codegen\\mex\\Hessian2D",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\" /I \"C:\\Program Files\\MATLAB\\R2024a\\extern\\include\" /I \".\\interface\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=Hessian2D_mex   Hessian2D_initialize.c /Fobuild\\win64\\Hessian2D_initialize.obj",
+    "file": "Hessian2D_initialize.c",
+    "output": "build/win64/Hessian2D_initialize.obj"
+  },
+  {
+    "directory": "C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\\codegen\\mex\\Hessian2D",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\" /I \"C:\\Program Files\\MATLAB\\R2024a\\extern\\include\" /I \".\\interface\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=Hessian2D_mex   Hessian2D_terminate.c /Fobuild\\win64\\Hessian2D_terminate.obj",
+    "file": "Hessian2D_terminate.c",
+    "output": "build/win64/Hessian2D_terminate.obj"
+  },
+  {
+    "directory": "C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\\codegen\\mex\\Hessian2D",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\" /I \"C:\\Program Files\\MATLAB\\R2024a\\extern\\include\" /I \".\\interface\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=Hessian2D_mex   Hessian2D.c /Fobuild\\win64\\Hessian2D.obj",
+    "file": "Hessian2D.c",
+    "output": "build/win64/Hessian2D.obj"
+  },
+  {
+    "directory": "C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\\codegen\\mex\\Hessian2D",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\" /I \"C:\\Program Files\\MATLAB\\R2024a\\extern\\include\" /I \".\\interface\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=Hessian2D_mex   ndgrid.c /Fobuild\\win64\\ndgrid.obj",
+    "file": "ndgrid.c",
+    "output": "build/win64/ndgrid.obj"
+  },
+  {
+    "directory": "C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\\codegen\\mex\\Hessian2D",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\" /I \"C:\\Program Files\\MATLAB\\R2024a\\extern\\include\" /I \".\\interface\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=Hessian2D_mex   all.c /Fobuild\\win64\\all.obj",
+    "file": "all.c",
+    "output": "build/win64/all.obj"
+  },
+  {
+    "directory": "C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\\codegen\\mex\\Hessian2D",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\" /I \"C:\\Program Files\\MATLAB\\R2024a\\extern\\include\" /I \".\\interface\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=Hessian2D_mex   svd.c /Fobuild\\win64\\svd.obj",
+    "file": "svd.c",
+    "output": "build/win64/svd.obj"
+  },
+  {
+    "directory": "C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\\codegen\\mex\\Hessian2D",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\" /I \"C:\\Program Files\\MATLAB\\R2024a\\extern\\include\" /I \".\\interface\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=Hessian2D_mex   svd1.c /Fobuild\\win64\\svd1.obj",
+    "file": "svd1.c",
+    "output": "build/win64/svd1.obj"
+  },
+  {
+    "directory": "C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\\codegen\\mex\\Hessian2D",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\" /I \"C:\\Program Files\\MATLAB\\R2024a\\extern\\include\" /I \".\\interface\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=Hessian2D_mex   diag.c /Fobuild\\win64\\diag.obj",
+    "file": "diag.c",
+    "output": "build/win64/diag.obj"
+  },
+  {
+    "directory": "C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\\codegen\\mex\\Hessian2D",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\" /I \"C:\\Program Files\\MATLAB\\R2024a\\extern\\include\" /I \".\\interface\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=Hessian2D_mex   combineVectorElements.c /Fobuild\\win64\\combineVectorElements.obj",
+    "file": "combineVectorElements.c",
+    "output": "build/win64/combineVectorElements.obj"
+  },
+  {
+    "directory": "C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\\codegen\\mex\\Hessian2D",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\" /I \"C:\\Program Files\\MATLAB\\R2024a\\extern\\include\" /I \".\\interface\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=Hessian2D_mex   imfilter.c /Fobuild\\win64\\imfilter.obj",
+    "file": "imfilter.c",
+    "output": "build/win64/imfilter.obj"
+  },
+  {
+    "directory": "C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\\codegen\\mex\\Hessian2D",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\" /I \"C:\\Program Files\\MATLAB\\R2024a\\extern\\include\" /I \".\\interface\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=Hessian2D_mex   indexShapeCheck.c /Fobuild\\win64\\indexShapeCheck.obj",
+    "file": "indexShapeCheck.c",
+    "output": "build/win64/indexShapeCheck.obj"
+  },
+  {
+    "directory": "C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\\codegen\\mex\\Hessian2D",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\" /I \"C:\\Program Files\\MATLAB\\R2024a\\extern\\include\" /I \".\\interface\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=Hessian2D_mex   interface\\_coder_Hessian2D_api.c /Fobuild\\win64\\_coder_Hessian2D_api.obj",
+    "file": "interface/_coder_Hessian2D_api.c",
+    "output": "build/win64/_coder_Hessian2D_api.obj"
+  },
+  {
+    "directory": "C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\\codegen\\mex\\Hessian2D",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\" /I \"C:\\Program Files\\MATLAB\\R2024a\\extern\\include\" /I \".\\interface\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=Hessian2D_mex   interface\\_coder_Hessian2D_mex.c /Fobuild\\win64\\_coder_Hessian2D_mex.obj",
+    "file": "interface/_coder_Hessian2D_mex.c",
+    "output": "build/win64/_coder_Hessian2D_mex.obj"
+  },
+  {
+    "directory": "C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\\codegen\\mex\\Hessian2D",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\" /I \"C:\\Program Files\\MATLAB\\R2024a\\extern\\include\" /I \".\\interface\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=Hessian2D_mex   eml_int_forloop_overflow_check.c /Fobuild\\win64\\eml_int_forloop_overflow_check.obj",
+    "file": "eml_int_forloop_overflow_check.c",
+    "output": "build/win64/eml_int_forloop_overflow_check.obj"
+  },
+  {
+    "directory": "C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\\codegen\\mex\\Hessian2D",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\" /I \"C:\\Program Files\\MATLAB\\R2024a\\extern\\include\" /I \".\\interface\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=Hessian2D_mex   exp.c /Fobuild\\win64\\exp.obj",
+    "file": "exp.c",
+    "output": "build/win64/exp.obj"
+  },
+  {
+    "directory": "C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\\codegen\\mex\\Hessian2D",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\" /I \"C:\\Program Files\\MATLAB\\R2024a\\extern\\include\" /I \".\\interface\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=Hessian2D_mex   eml_mtimes_helper.c /Fobuild\\win64\\eml_mtimes_helper.obj",
+    "file": "eml_mtimes_helper.c",
+    "output": "build/win64/eml_mtimes_helper.obj"
+  },
+  {
+    "directory": "C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\\codegen\\mex\\Hessian2D",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\" /I \"C:\\Program Files\\MATLAB\\R2024a\\extern\\include\" /I \".\\interface\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=Hessian2D_mex   Hessian2D_emxutil.c /Fobuild\\win64\\Hessian2D_emxutil.obj",
+    "file": "Hessian2D_emxutil.c",
+    "output": "build/win64/Hessian2D_emxutil.obj"
+  },
+  {
+    "directory": "C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\\codegen\\mex\\Hessian2D",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\" /I \"C:\\Program Files\\MATLAB\\R2024a\\extern\\include\" /I \".\\interface\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=Hessian2D_mex   interface\\_coder_Hessian2D_info.c /Fobuild\\win64\\_coder_Hessian2D_info.obj",
+    "file": "interface/_coder_Hessian2D_info.c",
+    "output": "build/win64/_coder_Hessian2D_info.obj"
+  },
+  {
+    "directory": "C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\\codegen\\mex\\Hessian2D",
+    "command": "cl /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I \".\" /I \"C:\\Users\\duoleimu\\Documents\\MATLAB\\steger_basic\" /I \"C:\\Program Files\\MATLAB\\R2024a\\extern\\include\" /I \".\\interface\" /I \".\" -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=Hessian2D_mex   \"C:\\Program Files\\MATLAB\\R2024a\\extern\\version\\c_mexapi_version.c\" /Fobuild\\win64\\c_mexapi_version.obj",
+    "file": "C:/Program Files/MATLAB/R2024a/extern/version/c_mexapi_version.c",
+    "output": "build/win64/c_mexapi_version.obj"
+  }
+]

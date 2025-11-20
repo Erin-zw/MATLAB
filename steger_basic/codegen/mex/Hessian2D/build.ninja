@@ -1,0 +1,64 @@
+# CompilerName=msvc170
+# Mode=optim
+ninja_required_version = 1.3
+
+# Basic folders
+root = .
+builddir = $root\build\win64
+matlabdir = C:\Program Files\MATLAB\R2024a
+startdir = C:\Users\duoleimu\Documents\MATLAB\steger_basic
+
+# Toolchain information
+cc = cl
+cxx = cl
+linker = link
+linkerxx = link
+
+cflags =  /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I "$root" /I "$startdir" /I "$matlabdir\extern\include" /I "$root\interface" /I "." -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=Hessian2D_mex  
+
+cxxflags =   /c /Zc:__cplusplus /Zp8 /GR /W3 /EHs /nologo /MD /D_CRT_SECURE_NO_DEPRECATE /D_SCL_SECURE_NO_DEPRECATE /D_SECURE_SCL=0   /DMATLAB_MEX_FILE  /DMATLAB_MEX_FILE /O2 /Oy- /DNDEBUG /fp:strict /utf-8 /I "$root" /I "$startdir" /I "$matlabdir\extern\include" /I "$root\interface" /I "." -DHAVE_LAPACK_CONFIG_H -DLAPACK_COMPLEX_STRUCTURE -DMW_HAVE_LAPACK_DECLS -DMODEL=Hessian2D_mex  
+
+ldflags =  /nologo    /DLL /LIBPATH:"$matlabdir\extern\lib\win64\microsoft" libmx.lib libmex.lib libmat.lib kernel32.lib user32.lib gdi32.lib winspool.lib comdlg32.lib advapi32.lib shell32.lib ole32.lib oleaut32.lib uuid.lib odbc32.lib odbccp32.lib  /out:"Hessian2D_mex.mexw64" /LIBPATH:"$matlabdir\extern\lib\win64\microsoft" libmwlapack.lib libmwblas.lib libemlrt.lib libcovrt.lib libut.lib libmwmathutil.lib  /export:mexFunction /export:mexfilerequiredapiversion /export:emlrtMexFcnProperties /export:Hessian2D /export:Hessian2D_initialize /export:Hessian2D_terminate /export:Hessian2D_atexit /export:emxEnsureCapacity_boolean_T /export:emxEnsureCapacity_int32_T /export:emxFree_boolean_T /export:emxFree_int32_T /export:emxInit_boolean_T /export:emxInit_int32_T /export:emxFree_real_T /export:emxInit_real_T /export:emxEnsureCapacity_real_T
+
+linkobjs =  "$matlabdir\extern\lib\win64\microsoft\libmwippfilter.lib" "$matlabdir\extern\lib\win64\microsoft\libmwimfilter.lib"
+
+# Build Rules
+rule cc
+    command = $cc $cflags $in /Fo$out
+
+rule cxx
+    command = $cxx $cxxflags $in /Fo$out
+
+rule link
+    command = $linker @$out.rsp $linkobjs $ldflags
+    rspfile = $out.rsp
+    rspfile_content = $in
+
+rule linkxx
+    command = $linkerxx $in $linkobjs $ldflags
+
+# Build
+build $builddir\Hessian2D_data.obj : cc $root\Hessian2D_data.c
+build $builddir\rt_nonfinite.obj : cc $root\rt_nonfinite.c
+build $builddir\Hessian2D_initialize.obj : cc $root\Hessian2D_initialize.c
+build $builddir\Hessian2D_terminate.obj : cc $root\Hessian2D_terminate.c
+build $builddir\Hessian2D.obj : cc $root\Hessian2D.c
+build $builddir\ndgrid.obj : cc $root\ndgrid.c
+build $builddir\all.obj : cc $root\all.c
+build $builddir\svd.obj : cc $root\svd.c
+build $builddir\svd1.obj : cc $root\svd1.c
+build $builddir\diag.obj : cc $root\diag.c
+build $builddir\combineVectorElements.obj : cc $root\combineVectorElements.c
+build $builddir\imfilter.obj : cc $root\imfilter.c
+build $builddir\indexShapeCheck.obj : cc $root\indexShapeCheck.c
+build $builddir\_coder_Hessian2D_api.obj : cc $root\interface\_coder_Hessian2D_api.c
+build $builddir\_coder_Hessian2D_mex.obj : cc $root\interface\_coder_Hessian2D_mex.c
+build $builddir\eml_int_forloop_overflow_check.obj : cc $root\eml_int_forloop_overflow_check.c
+build $builddir\exp.obj : cc $root\exp.c
+build $builddir\eml_mtimes_helper.obj : cc $root\eml_mtimes_helper.c
+build $builddir\Hessian2D_emxutil.obj : cc $root\Hessian2D_emxutil.c
+build $builddir\_coder_Hessian2D_info.obj : cc $root\interface\_coder_Hessian2D_info.c
+build $builddir\c_mexapi_version.obj : cc $matlabdir\extern\version\c_mexapi_version.c
+
+# Link
+build $root\Hessian2D_mex.mexw64 : link $builddir\Hessian2D_data.obj $builddir\rt_nonfinite.obj $builddir\Hessian2D_initialize.obj $builddir\Hessian2D_terminate.obj $builddir\Hessian2D.obj $builddir\ndgrid.obj $builddir\all.obj $builddir\svd.obj $builddir\svd1.obj $builddir\diag.obj $builddir\combineVectorElements.obj $builddir\imfilter.obj $builddir\indexShapeCheck.obj $builddir\_coder_Hessian2D_api.obj $builddir\_coder_Hessian2D_mex.obj $builddir\eml_int_forloop_overflow_check.obj $builddir\exp.obj $builddir\eml_mtimes_helper.obj $builddir\Hessian2D_emxutil.obj $builddir\_coder_Hessian2D_info.obj $builddir\c_mexapi_version.obj 

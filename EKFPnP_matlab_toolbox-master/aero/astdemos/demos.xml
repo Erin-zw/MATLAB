@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<demos>
+   <name>Aerospace</name>
+   <type>toolbox</type>
+   <icon>$toolbox/matlab/icons/matlabicon.gif</icon>
+   <description isCdata="no">
+
+<p>Aerospace Toolbox provides reference standards, environmental models, 
+and aerodynamic coefficient importing for performing advanced aerospace 
+analysis to develop and evaluate your designs. Options for visualizing 
+vehicle dynamics include a six-degrees-of-freedom MATLAB&#174; animation object 
+and interfaces to FlightGear flight simulator and Virtual Reality Toolbox&#8482; 
+software. These options let you visualize flight data in a three-dimensional (3-D) 
+environment and reconstruct behavioral anomalies in flight-test results.</p>
+
+</description>
+
+<demoitem>
+   <label>Importing from USAF Digital DATCOM Files</label>
+   <type>M-file</type>
+   <source>astimportddatcom</source>
+</demoitem>
+<demoitem>
+   <label>Displaying Flight Trajectory Data</label>
+   <type>M-file</type>
+   <source>astfganim</source>
+</demoitem>
+<demoitem>
+   <label>Estimating G Forces for Flight Data</label>
+   <type>M-file</type>
+   <source>astgforce</source>
+</demoitem>
+<demoitem>
+   <label>Calculating Best Glide Quantities</label>
+   <type>M-file</type>
+   <source>astglide</source>
+</demoitem>
+<demoitem>
+   <label>Overlaying Simulated and Actual Flight Data</label>
+   <type>M-file</type>
+   <source>astmlanim</source>
+</demoitem>
+<demoitem>
+   <label>Visualize Aircraft Takeoff via the Virtual Reality Toolbox</label>
+   <type>M-file</type>
+   <source>astvranim</source>
+   <dependency>Virtual Reality Toolbox</dependency>
+</demoitem>
+</demos>
